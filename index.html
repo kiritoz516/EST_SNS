@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <title>SocialApp</title>
+    <style>
+        body { font-family: 'Pretendard'; margin: 0; background: #f0f0f0; }
+
+        .header{
+            display: flex;
+            position: sticky;
+            align-items: center;
+            top: 0;
+            height: 3rem;
+            width: 100%;
+            z-index: 100;
+            background: slateblue;
+            border-bottom: 1px solid #634086;
+        }
+
+        .logo{
+            text-decoration: none;
+            font-weight: 700;
+            color: #d0bbe7;
+            font-size: 17px;
+            padding: 10px;
+        }
+
+        .search{
+            width: 100%;
+            border: 1px solid rgba(153,153,153,0.6);
+            border-radius: 20px;
+            background: #fff;
+            padding: 6px 10px;
+            font-size: 14px;
+            max-width: 300px;
+        }
+
+        .div-profile{
+            display: flex;
+            gap: 15px;
+            margin-left: auto;
+        }
+
+        .dropdown-profile{
+            position: relative;
+        }
+        
+        .dropdown-menu{
+            position: absolute;
+            top: 100%;
+            display: none;
+            right: 0;
+            z-index: 200;
+            background: #fff;
+            border: 1px solid rgba(153,153,153,0.6);
+            border-radius: 10px;
+            padding: 6px;
+            min-width: 150px;
+        }
+
+        .dropdown-menu a:hover .dropdown-menu{
+            background: #f0f0f0;
+        }
+
+        .profile-icon:hover a{
+            display: block;
+        }
+
+        .dropdown-menu a{
+            display: block;
+            padding: 9px 16px;
+            text-decoration: none;
+            color: black;
+            font-size: 15px;
+        }
+
+        .new-icon{
+            position: relative;
+            background: none;
+            padding: 8px;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .number{
+            position: absolute;
+            background: #dd3333;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 10px;
+            min-width: 16px; height:16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-icon{
+            background: #542989;
+            border: none;
+            width: 40px; height: 40px;
+            border-radius: 9999px;
+            cursor: pointer;
+        }
+
+
+        .main{
+            display: grid;
+            padding-bottom: 20px;
+            grid-template-columns: 210px 1fr 290px;
+        }
+
+        .sidebar-left{
+            background: #fff;
+            border: 1px solid rgba(153,153,153,0.6);
+            width: 280px;
+            height: 200px
+        }
+
+        .fid, .mid-freind, .post-card{
+            background: #fff;
+            border: 1px solid rgba(153,153,153,0.6);
+            margin: 15px 0 15px 0;
+        }
+
+        .mid-freind, .post-card{
+            border-radius: 15px;
+        }
+
+        .fid{
+            display: flex;
+            padding: 10px;
+            border-top-left-radius: 10px ;
+            border-top-right-radius: 10px ;
+        }
+
+        .mid-freind{
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            overflow-x: auto;
+            padding: 20px
+        }
+
+        .mid-freind a{
+            font-size: 25px;
+            text-align: center;
+            text-decoration: none;
+            border: 4px solid slateblue;
+            border-radius: 9999%;
+            padding: 15px;
+            margin: 0 5px 0 5px;
+            flex-shrink: 0;
+            text-overflow: ellipsis;
+            transform: scale(1);
+            transition: transform 0.3s;
+        }
+
+        .mid-freind a:hover{
+            transform: scale(1.1);
+            transition: transform 0.3s;
+        }
+
+
+        .post-card{
+            background: #fff;
+            padding: 10px;
+        }
+
+        .post-card-icon{
+            background: slateblue;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .sidebar-right{
+            position: sticky;
+            top: 80px;
+        }
+        
+        .active-menu::before{
+            border-color: blue;
+        }
+
+        .footer {
+            display: none;
+        }
+
+        @media (max-width: 767px) {
+            .sidebar-right { display: none; }
+            .post-card { grid-template-columns: repeat(2, 1fr);}
+            .footer {
+                display: flex;
+                position: fixed;
+                justify-content: space-around;
+                align-items: center;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 3rem;
+                background: slateblue;
+                font-size: 25px;
+                border-top: 1px solid #634086;
+            }
+            .footer a{
+                text-decoration: none;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .sidebar-left { display: none; }
+            .post-card { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo">PurppleSocial</a>
+        <form class="search">검색...</form>
+        <input role="switch" type="checkbox" class="dark-mode">
+        <div class="div-profile">
+            <button class="new-icon">🔔</button>
+                <span class="number">3</span>
+            <button class="profile-icon"></button>
+            <div class="dropdown-profile">
+                <nav class="dropdown-menu">
+                    <a href="#">👤내 프로필</a>
+                    <a href="#">🔧 설정</a>
+                    <a href="#">🚪로그아웃</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main>
+        <aside>
+            <nav class="sidebar-left">
+                <ul class="sidebar-menu">
+                    <li class="acvtive-menu"><a herf="#">🏠 홈</a></li>
+                    <li><a herf="#">➕ 새 글</a></li>
+                    <li><a herf="#">💬 메시지</a></li>
+                    <li><a herf="#">👤 프로필</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <div>
+            <nav class="fid">
+                <h3>임시용피드</h3>
+            </nav>
+        </div>
+
+        <div>
+            <nav class="mid-freind">
+                <a href="#">😊</a>
+                <label>내 스토리</label>
+                <a href="#">😺</a>
+                <a href="#">🎸</a>
+                <a href="#">🍕</a>
+                <a href="#">📚</a>
+                <a href="#">🏃</a>
+                <a href="#">🎮</a>
+                <a href="#">🛫</a>
+                <a href="#">🎨</a>
+            </nav>
+        </div>
+
+        <main class="main">
+            <div class="post-card">
+                <h4>고양이러버</h4>
+                <nav class="post-card-icon">이모지 및 배경</nav>
+                <label checkbox="checkbox" class="heart">♡</label>
+                <label checkbox="checkbox" id="menu-overaly" class="menu-overlay">💬</label>
+                <p>좋아요 N개</p>
+                <p>고양이러버 오늘우리는 머시기머시기</p>
+            </div>
+        </main>
+
+        <aside>
+            <nav class="sidebar-right">
+                <ul class="sidebar-freind">
+                    <li class="active-freind">추천친구</li>
+                    <li>트렌딩</li>
+                </ul>
+            </nav>
+        </aside>
+    </main>
+</body>
+<footer class="footer">
+    <a href="#">🏠</a>
+    <a href="#">🔍</a>
+    <a href="#">➕</a>
+    <a href="#">💬</a>
+    <a href="#">👤</a>
+</footer>
+</html>
